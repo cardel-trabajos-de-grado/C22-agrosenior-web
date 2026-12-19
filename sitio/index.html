@@ -3,22 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgroSenior: huerto virtual</title>
-<meta name="description" content="Huerto virtual para aprender agricultura urbana, pensado para adultos mayores. Basado en el trabajo de grado de Juan Felipe Alarcón Sánchez, Universidad del Valle.">
+<title>AgroSenior: aprende a cultivar en la ciudad</title>
+<meta name="description" content="Lecciones cortas y huerto virtual para aprender agricultura urbana, pensados para adultos mayores. Basado en el trabajo de grado de Juan Felipe Alarcón Sánchez, Universidad del Valle.">
 <link rel="icon" href="img/Maceta-semilla.png">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header><div class="ancho">
   <h1>AgroSenior</h1>
-  <p class="bajada">Cuida un huerto por estantes y descubre qué plantas pueden crecer juntas.</p>
+  <p class="bajada">Aprende a cultivar en la ciudad y practica en un huerto virtual.</p>
   <p class="credito">Trabajo de grado de <strong>Juan Felipe Alarcón Sánchez</strong>, Universidad del Valle, sede Tuluá, 2025. Dirigido por Carlos Andrés Delgado Saavedra.</p>
 </div></header>
 
 <main class="ancho">
   <nav class="fila" aria-label="Secciones">
     <button type="button" data-vista="huerto">Huerto</button>
-    <button type="button" data-vista="aprende">Qué se aprende</button>
+    <button type="button" data-vista="aprende">Aprende</button>
+    <button type="button" data-vista="actividades">Actividades</button>
+    <button type="button" data-vista="comunidad">Comunidad</button>
+    <button type="button" data-vista="progreso">Mi progreso</button>
   </nav>
 
   <section id="huerto" aria-labelledby="t1">
@@ -29,7 +32,7 @@
         <li>Ajusta la luz, el agua y los nutrientes del estante, y siembra.</li>
         <li>Espera a que crezca y recoge los frutos para ganar puntos.</li>
       </ol>
-      <button type="button" data-leer="pasos">Escuchar</button>
+      <button type="button" id="leer-pasos">Escuchar</button>
     </div>
     <p class="cuenta"><strong id="puntos"></strong> <span id="cosechas"></span></p>
     <p id="aviso" role="status"></p>
@@ -37,15 +40,39 @@
     <button type="button" id="reiniciar">Empezar de nuevo</button>
   </section>
 
-  <section id="aprende" aria-labelledby="t2" hidden>
-    <h2 id="t2">Qué se aprende</h2>
-    <p>El trabajo organizó sus lecciones en cinco niveles. Aquí está el programa.</p>
-    <div id="niveles"></div>
+  <section id="aprende" aria-label="Aprende" hidden></section>
+
+  <section id="actividades" aria-labelledby="t-actividades" hidden>
+    <h2 id="t-actividades">Actividades</h2>
+    <label>Mostrar <select id="filtro"><option value="">Todas</option><option value="pendientes">Pendientes</option><option value="hechas">Completadas</option></select></label>
+    <p id="aviso-actividades" role="status"></p>
+    <div id="lista-actividades"></div>
+  </section>
+
+  <section id="comunidad" aria-labelledby="t-comunidad" hidden>
+    <h2 id="t-comunidad">Comunidad</h2>
+    <p>Las personas y sus mensajes son de ejemplo. Lo que escribas se guarda solo en este navegador y nadie más lo ve.</p>
+    <form id="publicar" class="nivel">
+      <h3>Escribe un mensaje</h3>
+      <label>Título <input id="titulo-mensaje" maxlength="100" required autocomplete="off"></label>
+      <label>Mensaje <textarea id="texto-mensaje" rows="3" maxlength="1000" required></textarea></label>
+      <button type="submit" class="principal">Publicar</button>
+    </form>
+    <p id="aviso-comunidad" role="status"></p>
+    <div id="mensajes"></div>
+  </section>
+
+  <section id="progreso" aria-labelledby="t-progreso" hidden>
+    <h2 id="t-progreso">Mi progreso</h2>
+    <div id="resumen-progreso" class="nivel"></div>
+    <h3>Insignias</h3>
+    <div id="insignias"></div>
+    <button type="button" id="borrar-progreso">Borrar mi progreso</button>
   </section>
 </main>
 
 <footer><div class="ancho">
-  <p>El trabajo creó una aplicación web para enseñar agricultura urbana a adultos mayores, con lecciones, cuestionarios, actividades, foro y huerto. Esta página reproduce el huerto. Las necesidades y los precios de las plantas son valores del juego.</p>
+  <p>El trabajo creó una aplicación web para enseñar agricultura urbana a adultos mayores, con lecciones, cuestionarios, actividades, foro y huerto. Esta página sigue su programa y sus reglas. Las lecciones, las preguntas, las plantas y las personas del foro se escribieron como ejemplo para ella.</p>
   <p><a href="https://github.com/cardel-trabajos-de-grado/C22-AgroSenior-frontend">Interfaz original</a> · <a href="https://github.com/cardel-trabajos-de-grado/C22-AgroSenior-backend">Servidor original</a> · <a href="https://github.com/cardel-trabajos-de-grado/C22-agrosenior-web">Código de esta página</a> · <a href="https://cardel.github.io/proyectos.html">Otros trabajos dirigidos</a></p>
 </div></footer>
 <script type="module" src="app.js"></script>

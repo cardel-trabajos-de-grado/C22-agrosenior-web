@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { PASO, PLANTAS, PUNTOS_INICIALES, ajustar, avanzar, cosechar, leer, nuevo, quitar, sembrar } from "../sitio/huerto.js";
-import { NIVELES } from "../sitio/programa.js";
 
 const MIN = 60_000;
 const listo = (id, f = 0) => { const p = PLANTAS.find((x) => x.id === id); return ["luz", "agua", "nutrientes"].reduce((h, c) => ajustar(h, f, c, p[c]), nuevo()); };
@@ -42,10 +41,9 @@ test("guarda y recupera el huerto", () => {
   for (const malo of [null, "", "{}", "[1]", JSON.stringify({ ...h, celdas: [] }), JSON.stringify(h).replace("cilantro", "otra")]) assert.equal(leer(malo), null);
 });
 
-test("cada planta tiene imagen y compañera, y el programa cinco niveles", () => {
+test("cada planta tiene imagen y compañera", () => {
   for (const p of PLANTAS) {
     assert.ok(existsSync(new URL(`../sitio/img/${p.imagen}`, import.meta.url)));
     assert.equal(PLANTAS.filter((q) => q.luz === p.luz && q.agua === p.agua && q.nutrientes === p.nutrientes).length, 2);
   }
-  assert.deepEqual(NIVELES.map((n) => n.temas.length), [4, 4, 4, 4, 4]);
 });

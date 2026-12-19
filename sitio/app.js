@@ -1,9 +1,8 @@
 import { ETAPA_FINAL, PASO, PLANTAS, PUNTOS_COSECHA, ajustar, avanzar, cosechar, diferencia, leer, nuevo, planta, quitar, sembrar } from "./huerto.js";
-import { NIVELES } from "./programa.js";
+import { $, callar, confirmar, crear, escuchar } from "./comun.js";
+import { VISTAS, alCosechar } from "./secciones.js";
 
 const CLAVE = "agrosenior", CONTROLES = { luz: "Luz", agua: "Agua", nutrientes: "Nutrientes" }, ETAPAS = ["Semilla", "Brote", "Planta joven", "Planta adulta"];
-const $ = (id) => document.getElementById(id);
-const crear = (etiqueta, props = {}, ...hijos) => { const e = Object.assign(document.createElement(etiqueta), props); e.append(...hijos); return e; };
 
 let guardado = null;
 try { guardado = leer(localStorage.getItem(CLAVE)); } catch { /* Sin permiso para guardar, el huerto dura hasta cerrar la página. */ }
@@ -62,7 +61,7 @@ function panelPlanta(x, f, c) {
   const p = planta(x.planta), hijos = [crear("h3", {}, p.nombre)];
   if (x.muerta) hijos.push(crear("p", {}, "Se marchitó porque el estante no le daba lo que necesita."));
   else hijos.push(crear("p", {}, `${estado(x)}, salud ${Math.round(x.salud)} %.`), crear("p", {}, `Necesita: ${pide(p).toLowerCase()}.`), segunAjuste("p", f, p, "El estante le da lo que necesita.", "Está perdiendo salud. Ajusta el estante."));
-  if (x.frutos) hijos.push(crear("button", { type: "button", className: "principal", onclick: () => { avisar(`Recogiste los frutos y ganaste ${PUNTOS_COSECHA} puntos.`); cambiar(cosechar(huerto, f, c)); abrirPanel(); } }, "Recoger los frutos"));
+  if (x.frutos) hijos.push(crear("button", { type: "button", className: "principal", onclick: () => { avisar(`Recogiste los frutos y ganaste ${PUNTOS_COSECHA} puntos.`); cambiar(cosechar(huerto, f, c)); alCosechar(); abrirPanel(); } }, "Recoger los frutos"));
   hijos.push(crear("button", { type: "button", onclick: () => { avisar(`Quitaste ${p.nombre}.`); cambiar(quitar(huerto, f, c)); abrirPanel(); } }, "Quitar la planta"));
   return hijos;
 }
@@ -114,40 +113,13 @@ setInterval(() => {
   cambiar(h);
 }, PASO);
 
-$("reiniciar").onclick = () => {
-  const b = $("reiniciar");
-  if (b.dataset.seguro) { delete b.dataset.seguro; b.textContent = "Empezar de nuevo"; elegida = null; fila = 0; firmaPanel = ""; avisar("El huerto está como al principio."); cambiar(nuevo()); return; }
-  b.dataset.seguro = "1";
-  b.textContent = "Sí, borrar mi huerto";
-  b.onblur = () => { delete b.dataset.seguro; b.textContent = "Empezar de nuevo"; };
-};
-
-// ------------------------------------------------------------ Programa y lectura en voz alta
-$("niveles").append(...NIVELES.map((n, i) => crear("article", { className: "nivel", id: `nivel-${i + 1}` }, crear("h3", {}, `Nivel ${i + 1}. ${n.nombre}`), crear("p", { className: "datos" }, n.objetivo),
-  crear("ul", {}, ...n.temas.map(([t, d]) => crear("li", {}, crear("strong", {}, /[?.]$/.test(t) ? t : `${t}.`), ` ${d[0].toUpperCase()}${d.slice(1)}.`))), (() => { const b = crear("button", { type: "button" }, "Escuchar"); b.dataset.leer = `nivel-${i + 1}`; return b; })())));
-const voz = window.speechSynthesis;
-let leyendo = null;
-const botonesVoz = [...document.querySelectorAll("[data-leer]")];
-const callar = () => { voz.cancel(); leyendo = null; botonesVoz.forEach((b) => { b.textContent = "Escuchar"; }); };
-botonesVoz.forEach((b) => {
-  b.hidden = !voz;
-  b.onclick = () => {
-    const mismo = leyendo === b;
-    callar();
-    if (mismo) return;
-    const partes = [...$(b.dataset.leer).querySelectorAll("h3,p,li")].map((e) => e.textContent), m = new SpeechSynthesisUtterance((partes.length ? partes : [$(b.dataset.leer).textContent]).join(" "));
-    m.lang = "es-CO";
-    m.rate = 0.9;
-    m.onend = m.onerror = () => { if (leyendo === b) callar(); };
-    leyendo = b;
-    b.textContent = "Detener";
-    voz.speak(m);
-  };
-});
+confirmar($("reiniciar"), "Sí, borrar mi huerto", () => { elegida = null; fila = 0; firmaPanel = ""; avisar("El huerto está como al principio."); cambiar(nuevo()); });
+escuchar(() => [...$("pasos").children].map((e) => e.textContent), $("leer-pasos"));
 
 function mostrar(vista) {
+  callar();
   for (const b of document.querySelectorAll("[data-vista]")) { const si = b.dataset.vista === vista; b.setAttribute("aria-current", si); $(b.dataset.vista).hidden = !si; }
-  if (voz) callar();
+  VISTAS[vista]?.();
 }
 document.querySelectorAll("[data-vista]").forEach((b) => { b.onclick = () => mostrar(b.dataset.vista); });
 mostrar("huerto");
