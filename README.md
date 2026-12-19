@@ -29,7 +29,7 @@ Esta versión corre en el navegador, sin servidor ni cuentas.
 
 - Hay cinco estantes con cinco macetas. La luz, el agua y los nutrientes se ajustan por estante.
 - Cada tres segundos, la planta pierde la mitad de la diferencia entre lo que recibe y lo que pide. Si su salud llega a cero, se marchita.
-- La planta pasa por tres etapas. En la última da frutos, que valen diez puntos.
+- La semilla pasa por brote, planta joven y planta adulta. La adulta da frutos, que valen diez puntos.
 - Sembrar cuesta puntos. Las plantas que piden lo mismo pueden compartir estante.
 
 ## Diferencias con la aplicación original
@@ -55,4 +55,4 @@ Las pruebas corren con Node 22: `node --test tests/huerto.test.js tests/progreso
 
 ## Licencia
 
-El trabajo original no declara licencia.
+El servidor original figura como `UNLICENSED` en su `package.json`, es decir, sin permiso de uso para terceros. La interfaz original no declara licencia. Los derechos del trabajo son de su autor.
