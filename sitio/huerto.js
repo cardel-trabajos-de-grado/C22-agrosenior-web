@@ -2,7 +2,7 @@
 export const FILAS = 5, COLUMNAS = 5, PASO = 3000, ETAPA_FINAL = 3, PUNTOS_COSECHA = 10;
 export const PUNTOS_INICIALES = 30;
 
-// El catálogo original estaba en la base de datos. Estos valores son de esta versión.
+// El original trae tres plantas genéricas en una migración. Estas seis y sus valores son de esta versión.
 export const PLANTAS = [
   { id: "lechuga", nombre: "Lechuga", luz: 60, agua: 70, nutrientes: 50, precio: 5, minutos: 1, imagen: "Maceta-planta-3.png" },
   { id: "espinaca", nombre: "Espinaca", luz: 60, agua: 70, nutrientes: 50, precio: 5, minutos: 1, imagen: "Maceta-planta-3.png" },

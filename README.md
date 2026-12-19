@@ -24,7 +24,7 @@ Las reglas del huerto, las imágenes de las macetas y el programa de los cinco n
 
 ## Diferencias con la aplicación original
 
-- **Plantas.** El catálogo estaba en la base de datos y el repositorio no lo incluye. Las seis plantas, sus necesidades, precios y tiempos son valores de juego escritos para esta página.
+- **Plantas.** El repositorio trae tres plantas iniciales, llamadas "Planta 1", "Planta 2" y "Planta 3". Las seis de esta página, con sus necesidades, precios y tiempos, son valores de juego escritos para ella.
 - **Puntos.** El original los entregaba también al completar actividades. Aquí el huerto empieza con treinta.
 - **Lecciones.** Estaban en la base de datos, igual que los cuestionarios y las actividades. La página muestra el programa que describe el documento.
 - **Comunidad.** No hay foro, perfil ni administración.

@@ -21,7 +21,7 @@ for (let f = 0; f < 5; f++) {
 }
 const abrirPanel = () => { const t = $("panel").querySelector("h3"); t.tabIndex = -1; t.focus({ preventScroll: innerWidth > 860 }); };
 const estado = (x) => (x.muerta ? "Marchita" : ETAPAS[Math.min(x.etapa, ETAPA_FINAL)]);
-const imagen = (x) => (!x ? "Maceta.png" : x.muerta ? "Maceta-muerta.png" : x.etapa < 2 ? "Maceta-semilla.png" : planta(x.planta).imagen);
+const imagen = (x) => (!x ? "Maceta.png" : x.muerta ? "Maceta-muerta.png" : x.etapa < ETAPA_FINAL ? "Maceta-semilla.png" : planta(x.planta).imagen);
 
 function pintarMaceta(b, x, f, c) {
   const firma = JSON.stringify(x && [x.planta, x.etapa, x.muerta, x.frutos, Math.round(x.salud)]);
